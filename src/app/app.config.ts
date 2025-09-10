@@ -1,12 +1,14 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { appRoutes } from './app.routes';
 
-import { routes } from './app.routes';
-
+/**
+ * ApplicationConfig registers global providers like HttpClient and Router.
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes)
+    provideHttpClient(withInterceptors([])), // Register HttpClient with no interceptors
+    provideRouter(appRoutes) // Register application routes
   ]
 };

@@ -1,0 +1,8 @@
+<div class="weather-widget" *ngIf="weather">
+  <h3>{{ weather.location }}, {{ weather.region }}</h3>
+  <img [src]="weather.conditionIcon" alt="{{ weather.condition }}">
+  <p>{{ weather.temperatureC }}°C ({{ weather.temperatureF }}°F)</p>
+  <p>{{ weather.condition }}</p>
+  <p>Wind: {{ weather.windKph }} kph | Humidity: {{ weather.humidity }}% | UV Index: {{ weather.uvIndex }}</p>
+ 
+</div>

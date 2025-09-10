@@ -1,3 +1,8 @@
 import { Routes } from '@angular/router';
+import { MapComponent } from '../app/features/map/map.component/map.component';
 
-export const routes: Routes = [];
+// Application routes configuration.
+export const appRoutes: Routes = [
+  { path: '', component: MapComponent }, // home
+  { path: '**', redirectTo: '' } // fallback
+];
